@@ -1,0 +1,52 @@
+-- Create PostEffect (Color Correction)
+local PostEffect = Instance.new("PostEffect")
+PostEffect.Name = "ColorCorrectionEffect"
+PostEffect.Parent = game.Lighting
+
+PostEffect.Enabled = true
+PostEffect.ColorCorrection.Enabled = true
+PostEffect.ColorCorrection.Brightness = 0.5
+PostEffect.ColorCorrection.Contrast = 1.5
+PostEffect.ColorCorrection.Saturation = 1.2
+
+-- Add a blur effect to the scene (Optional)
+local BlurEffect = Instance.new("BlurEffect")
+BlurEffect.Parent = game.Lighting
+BlurEffect.Size = 12
+
+-- Create the Glass Part
+local glassPart = Instance.new("Part")
+glassPart.Name = "GlassPart"
+glassPart.Size = Vector3.new(10, 10, 0.5) -- Adjust size as needed
+glassPart.Position = Vector3.new(0, 5, 0) -- Position the glass part in the world
+glassPart.Anchored = true
+glassPart.CanCollide = false
+glassPart.Material = Enum.Material.Glass
+glassPart.Transparency = 0.2 -- Adjust transparency to make it look like glass
+glassPart.Color = Color3.fromRGB(255, 255, 255) -- Optional, you can change the glass color
+glassPart.Parent = workspace
+
+-- Create a reflective surface effect using SpecialMesh
+local mesh = Instance.new("SpecialMesh")
+mesh.Parent = glassPart
+mesh.MeshType = Enum.MeshType.Brick -- You can try other types to see what suits you
+mesh.Scale = Vector3.new(1, 1, 1) -- Scale as necessary for the glass part
+
+-- Optional: Adding a reflective shader effect (This is more visual tweaking)
+local Reflectance = Instance.new("SurfaceGui")
+Reflectance.Parent = glassPart
+Reflectance.Adornee = glassPart
+Reflectance.Face = Enum.NormalId.Front -- Adjust the face you want the surface to apply to
+Reflectance.AlwaysOnTop = true
+
+local frame = Instance.new("Frame")
+frame.Parent = Reflectance
+frame.BackgroundColor3 = Color3.new(1, 1, 1) -- Color to simulate reflection
+frame.BackgroundTransparency = 0.7 -- Adjust for reflection transparency
+frame.Size = UDim2.new(1, 0, 1, 0)
+
+-- Optionally, adding a smooth glass effect to simulate reflections
+local GlassReflectance = Instance.new("Reflectance")
+GlassReflectance.Parent = glassPart
+GlassReflectance.Reflectance = 0.5 -- Adjust for shininess (1 is fully reflective)
+
